@@ -1,0 +1,59 @@
+.btn-custom {
+    background-color: #900000; /* Bleu professionnel */
+    color: #fff; /* Texte en blanc */
+    font-size: 14px; /* Taille du texte réduite */
+    padding: 8px 15px; /* Padding réduit */
+    border: none;
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacement entre l'icône et le texte */
+  }
+  .btn-custom2 {
+    background-color: #01840c; /* Bleu professionnel */
+    color: #fff; /* Texte en blanc */
+    font-size: 14px; /* Taille du texte réduite */
+    padding: 8px 15px; /* Padding réduit */
+    border: none;
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacement entre l'icône et le texte */
+  }
+  .btn-custom i {
+    font-size: 16px; /* Taille de l'icône réduite */
+  }
+  
+  .btn-custom:hover {
+    background-color: #de0000; /* Teinte bleue plus foncée au survol */
+  }
+  
+  .btn-custom:active {
+    background-color: #004085; /* Teinte bleue encore plus foncée au clic */
+  }
+  
+  .btn-custom:disabled {
+    background-color: #6c757d; /* Bouton désactivé avec une couleur grise */
+    cursor: not-allowed;
+  }
+  
+  .btn-custom2 i {
+    font-size: 16px; /* Taille de l'icône réduite */
+  }
+  
+  .btn-custom2:hover {
+    background-color: #2ac803; /* Teinte bleue plus foncée au survol */
+  }
+  
+  .btn-custom2:active {
+    background-color: #004085; /* Teinte bleue encore plus foncée au clic */
+  }
+  
+  .btn-custom2:disabled {
+    background-color: #6c757d; /* Bouton désactivé avec une couleur grise */
+    cursor: not-allowed;
+  }  

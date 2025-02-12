@@ -1,0 +1,40 @@
+/* La hauteur du wrapper (comme un conteneur global) */
+.wrapper {
+    display: flex;
+    min-height: 100vh; /* Permet de couvrir toute la hauteur de la page */
+    flex-direction: column;
+  }
+  
+  /* Sidebar fixe */
+  .main-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    z-index: 1000;
+    overflow-y: auto; /* Permet de faire défiler le contenu de la sidebar */
+  }
+  
+  /* Content wrapper pour gérer le défilement du contenu principal */
+  .content-wrapper {
+    margin-left: 250px; /* Décalage pour la sidebar fixe */
+    padding: 20px;
+    overflow-y: auto; /* Permet au contenu de défiler */
+    height: calc(100vh - 50px); /* Hauteur ajustée en fonction de la navbar */
+  }
+  
+  /* Navbar fixée en haut */
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1050; /* Pour s'assurer qu'elle reste au-dessus du contenu */
+  }
+  
+  /* Enlève la marge pour éviter que la navbar cache le contenu */
+  .content-wrapper {
+    margin-top: 50px; /* Hauteur de la navbar */
+  }
+  

@@ -1,0 +1,83 @@
+<!-- Default box -->
+<div class="card shadow-sm">
+    <div class="card-header bg-light text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-secondary">Liste des Entreprises</h4>
+        <div class="col text-right">
+          <app-action-button class="ml-4"
+            type="add" 
+            label="Ajouter" 
+            color="success" 
+            size="sm" 
+            [routerLink]="['/entreprise', 'ajout']">
+        </app-action-button>
+      </div>
+    </div>
+  
+    <div class="container mt-4">
+        <!-- Barre de recherche et sélection multiple -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-6">
+                <input class="form-control" type="text" placeholder="Recherche..." [(ngModel)]="searchText">
+            </div>
+        </div>
+        <div class="d-flex justify-content-center gap-3 mb-1">
+            <button class="btn btn-danger" (click)="generatePDF()">
+              <i class="fas fa-file-pdf"></i> Générer le PDF
+            </button>
+            <button class="btn btn-success" (click)="generateExcel()">
+              <i class="fas fa-file-excel"></i> Générer Fichier Excel
+            </button>
+          </div>
+          
+        <!-- Tableau des dirigeants -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Denomination Sociale</th>
+                        <th scope="col">Nif</th>
+                        <th scope="col">Téléphonoe</th>
+                        <th scope="col" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let entreprise of entreprises | search:searchText">
+                        <td>{{ entreprise.id }}</td>
+                        <td>{{ entreprise.denominationSociale }}</td>
+                        <td>{{ entreprise.nif }}</td>
+                        <td>{{ entreprise.telephone }}</td>
+                        <td class="text-center">
+                            <app-action-button 
+                                type="edit" 
+                                label="Modifier" 
+                                color="primary" 
+                                size="sm" 
+                                [routerLink]="['/entreprise','modification',entreprise.id]">
+                            </app-action-button>
+                            <app-action-button 
+                            type="detail" 
+                            label="detail" 
+                            color="success" 
+                            size="sm" 
+                            [routerLink]="['/entreprise/detail', entreprise.id]">
+                        </app-action-button>
+                            <app-action-button 
+                                type="delete" 
+                                label="Supprimer" 
+                                color="danger" 
+                                size="sm" 
+                                (action)="onDelete(entreprise.id!)">
+                            </app-action-button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Gestion des erreurs -->
+        <div *ngIf="errorMsg.length" class="alert alert-danger">
+            <p *ngFor="let msg of errorMsg">{{ msg }}</p>
+        </div>
+
+  </div>
+  

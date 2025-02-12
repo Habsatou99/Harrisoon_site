@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card card-secondary shadow-lg" style="width: 40%; border-radius: 10px; max-height: 80%; overflow-y: auto;">
+      <!-- Card header stylée -->
+      <div class="card-header text-center" style="padding: 10px;">
+        <h2 class="card-title">Ajouter une filiale</h2>
+      </div>
+      <!-- /.card-header -->
+  
+      <!-- Form start -->
+      <form (ngSubmit)="onUpdate(filialeForm)" #filialeForm="ngForm">
+        <div class="card-body" style="padding: 15px;">
+          <!-- Ligne Designation et Nationalité -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="designation">Désignation</label>
+                <input
+                  type="text"
+                  id="designation"
+                  name="designation"
+                  class="form-control"
+                  placeholder="Entrez la désignation"
+                  required
+                  [(ngModel)]="filialeRequest.designation"
+                  #designation="ngModel"
+                />
+                <div *ngIf="designation.invalid && designation.touched" class="text-danger">
+                  La désignation est requise.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nationalite">Nationalité</label>
+                <input
+                  type="text"
+                  id="nationalite"
+                  name="nationalite"
+                  class="form-control"
+                  placeholder="Entrez la nationalité"
+                  required
+                  [(ngModel)]="filialeRequest.nationalite"
+                  #nationalite="ngModel"
+                />
+                <div *ngIf="nationalite.invalid && nationalite.touched" class="text-danger">
+                  La nationalité est requise.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Ligne NIF et Capital Montant -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nif">NIF</label>
+                <input
+                  type="text"
+                  id="nif"
+                  name="nif"
+                  class="form-control"
+                  placeholder="Entrez le NIF"
+                  required
+                  [(ngModel)]="filialeRequest.nif"
+                  #nif="ngModel"
+                />
+                <div *ngIf="nif.invalid && nif.touched" class="text-danger">
+                  Le NIF est requis.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="capitalM">Capital Montant</label>
+                <input
+                  type="number"
+                  id="capitalM"
+                  name="capitalM"
+                  class="form-control"
+                  placeholder="Entrez le capital montant"
+                  required
+                  [(ngModel)]="filialeRequest.capitalM"
+                  #capitalM="ngModel"
+                />
+                <div *ngIf="capitalM.invalid && capitalM.touched" class="text-danger">
+                  Le capital montant est requis.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.card-body -->
+  
+        <div class="card-footer text-center" style="padding: 10px;">
+          <app-action-button 
+            type="edit" 
+            label="Modifier" 
+            color="success" 
+            size="sm" 
+            (action)="onUpdate(filialeForm)">
+          </app-action-button> 
+          <app-action-button 
+            type="cancel" 
+            label="Annuler" 
+            color="danger" 
+            size="sm" 
+            (action)="onCancel()">
+          </app-action-button>        
+        </div>
+      </form>
+      <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+        <p *ngFor="let msg of errorMsg">{{msg}}</p>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,16 @@
+button.action-button {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+  }
+  
+  button.action-button i.material-icons {
+    margin-right: 5px;
+    margin-left: 5px;
+    font-size: 20px;
+  }
+  

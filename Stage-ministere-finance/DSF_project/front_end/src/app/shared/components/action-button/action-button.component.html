@@ -1,0 +1,12 @@
+<button  
+  class="btn ml-3"
+  [ngClass]="'btn-outline-' + color" 
+  [disabled]="disabled"
+  (click)="action.emit()"
+>
+ <!-- Icône avec FontAwesome -->
+ <i [ngClass]="'fa ' + (icon || getDefaultIcon())" class="me-2"></i>
+
+  <!-- Texte du bouton -->
+  <span *ngIf="label">{{ label }}</span>
+</button>

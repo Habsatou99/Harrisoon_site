@@ -1,0 +1,391 @@
+<div class="content mt-3">
+  <!-- Boutons avec une présentation améliorée -->
+  <div class="button-container">
+    <button class="btn-custom" (click)="generatePDF()">
+      <i class="fas fa-file-pdf"></i> Générer le PDF
+    </button>
+    <button class="btn-custom2" (click)="generateExcel()">
+      <i class="fas fa-file-excel"></i> Générer Fichier Excel
+    </button>
+  </div>
+    <div *ngIf="entreprise; else noData">
+      <div class="card card-primary card-outline">
+        <!-- En-tête de la carte -->
+        <div class="card-header text-center">
+          <h3 class="card-title">{{ entreprise.denominationSociale }}</h3>
+          <p class="text-muted">{{ entreprise.sigle || 'Non spécifié' }}</p>
+        </div>
+<!-- Corps de la carte -->
+<div class="card-body">
+  <div class="row">
+    <!-- Colonne gauche -->
+    <div class="col-md-6">
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-primary"><i class="fas fa-map-marker-alt"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Adresse</span>
+          <span class="info-box-number">{{ entreprise.adresse }}, {{ entreprise.ville }}, {{ entreprise.codePostal }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-info"><i class="fas fa-envelope"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Email</span>
+          <span class="info-box-number">{{ entreprise.email }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-success"><i class="fas fa-phone"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Téléphone</span>
+          <span class="info-box-number">{{ entreprise.telephone }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-dark"><i class="fas fa-building"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Dénomination Sociale</span>
+          <span class="info-box-number">{{ entreprise.denominationSociale }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-light"><i class="fas fa-asterisk"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Sigle</span>
+          <span class="info-box-number">{{ entreprise.sigle }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-warning"><i class="fas fa-landmark"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Forme Juridique</span>
+          <span class="info-box-number">{{ entreprise.fj }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-secondary"><i class="fas fa-file"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Régime Fiscal</span>
+          <span class="info-box-number">{{ entreprise.rf }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-primary"><i class="fas fa-money-bill-wave"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Chiffre d'Affaires</span>
+          <span class="info-box-number">{{ entreprise.chiffreAffaire }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-info"><i class="fas fa-chart-line"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Total Chiffre d'Affaires</span>
+          <span class="info-box-number">{{ entreprise.totalCA }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-success"><i class="fas fa-check-circle"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">eSCPN</span>
+          <span class="info-box-number">{{ entreprise.escpn ? 'Oui' : 'Non' }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-warning"><i class="fas fa-check-circle"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">eSCPE</span>
+          <span class="info-box-number">{{ entreprise.escpe ? 'Oui' : 'Non' }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-secondary"><i class="fas fa-balance-scale"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Exercice Clos</span>
+          <span class="info-box-number">{{ entreprise.exerciceClos }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne droite -->
+    <div class="col-md-6">
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-danger"><i class="fas fa-id-card"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">NIF</span>
+          <span class="info-box-number">{{ entreprise.nif }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-warning"><i class="fas fa-globe"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Pays Siège Social</span>
+          <span class="info-box-number">{{ entreprise.pss }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-success"><i class="fas fa-building"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Nombre d'Établissements</span>
+          <span class="info-box-number">Dans le pays : {{ entreprise.nep }}</span>
+          <span class="info-box-number">Hors du pays : {{ entreprise.nehp }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-info"><i class="fas fa-calendar"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Première Année d'Exercice</span>
+          <span class="info-box-number">{{ entreprise.paep }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-secondary"><i class="fas fa-exclamation-triangle"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Contrôle Public</span>
+          <span class="info-box-number">{{ entreprise.escp ? 'Oui' : 'Non' }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-warning"><i class="fas fa-clock"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Durée</span>
+          <span class="info-box-number">{{ entreprise.duree }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-info"><i class="fas fa-briefcase"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Total Activité</span>
+          <span class="info-box-number">{{ entreprise.totalActivite }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-6">
+        <span class="info-box-icon bg-primary"><i class="fas fa-map-pin"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Code Postal</span>
+          <span class="info-box-number">{{ entreprise.codePostal }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-6">
+        <span class="info-box-icon bg-primary"><i class="fas fa-city"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Ville</span>
+          <span class="info-box-number">{{ entreprise.ville }}</span>
+        </div>
+      </div>
+      
+      <div class="info-box mb-6">
+        <span class="info-box-icon bg-success"><i class="fas fa-percent"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Activité Hors Taxe</span>
+          <span class="info-box-number">{{ entreprise.pactiviteHorstaxe }}</span>
+        </div>
+      </div>
+      <div class="info-box mb-3">
+        <span class="info-box-icon bg-danger"><i class="fas fa-phone-square"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">Numéro Télé déclarant</span>
+          <span class="info-box-number">{{ entreprise.numeroTeledeclarant }}</span>
+        </div>
+      </div>
+    </div>
+</div>
+
+  
+          <!-- Section des tableaux -->
+          <div class="row mt-4">
+            <!-- Activités -->
+            <div class="col-md-12">
+              <h5 class="mb-3"><i class="fas fa-briefcase"></i> Activités</h5>
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Désignation Activité</th>
+                    <th>Code Nomenclature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let activite of activites">
+                    <td>{{ activite.designation }}</td>
+                    <td>{{ activite.codeNomenclature }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-center mb-2">
+                <app-action-button
+                  type="detail"
+                  label="voir/gerer activité"
+                  color="success"
+                  size="sm"
+                  [routerLink]="['/entreprise', entrepriseId, 'activite']">
+                </app-action-button>
+              </div>
+            </div>
+
+            <!-- Actionnaires -->
+            <div class="col-md-12">
+              <h5 class="mb-3"><i class="fas fa-users"></i> Actionnaires</h5>
+              <table class="table table-bordered table-striped">
+                <thead>
+                <tr>
+                  <!-- Retirer la case à cocher ici -->
+                  <th scope="col">Nom</th>
+                  <th scope="col">Prenom</th>
+                  <th scope="col">Nationalité</th>
+                  <th scope="col">Capital Montant</th>
+                  <th scope="col">Capital %</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let actionnaire of actionnaires">
+                  <td>{{ actionnaire.nom }}</td>
+                  <td>{{ actionnaire.prenom }}</td>
+                  <td>{{ actionnaire.nationalite }}</td>
+                  <td>{{ actionnaire.capitalM }}</td>
+                  <td>{{ actionnaire.capitalP }}</td>
+                </tr>
+                </tbody>
+                <!--<thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Part (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let actionnaire of entreprise.actionnaire">
+                    <td>{{ actionnaire.nom }}</td>
+                    <td>{{ actionnaire.part }}</td>
+                  </tr>
+
+                <tr >
+                  <app-action-button
+                    class="center"
+                    type="detail"
+                    label="gerer actionnaires"
+                    color="success"
+                    size="sm"
+                    routerLink="/entreprise/actionnaire">
+                  </app-action-button>
+                </tr>
+                </tbody>-->
+              </table>
+              <div class="text-center mb-2">
+                <app-action-button
+                  type="detail"
+                  label="voir/gerer actionnaires"
+                  color="success"
+                  size="sm"
+                  [routerLink]="['/entreprise', entrepriseId, 'actionnaire']">
+                </app-action-button>
+              </div>
+            </div>
+
+            <!-- Dirigeants -->
+            <div class="col-md-12">
+              <h5 class="mb-3"><i class="fas fa-user-tie"></i> Dirigeants</h5>
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Poste</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let dirigeant of dirigeants">
+                    <td>{{ dirigeant.nom }}</td>
+                    <td>{{ dirigeant.prenom }}</td>
+                  </tr>
+              </table>
+              <div class="text-center">
+                <app-action-button
+                  type="detail"
+                  label="voir/gerer dirigeant"
+                  color="success"
+                  size="sm"
+                  [routerLink]="['/entreprise', entrepriseId, 'dirigeant']">
+                </app-action-button>
+
+              </div>
+            </div>
+
+            <!-- Filiales -->
+            <div class="col-md-12 mt-4">
+              <h5 class="mb-3"><i class="fas fa-sitemap"></i> Filiales</h5>
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Pays</th>
+                    <th>Activité</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let filiale of filiales">
+                    <td>{{ filiale.designation }}</td>
+                    <td>{{ filiale.nationalite }}</td>
+                    <td>{{ filiale.nif }}</td>
+                  </tr>
+
+                </tbody>
+              </table>
+              <div class="text-center">
+                <app-action-button
+                  type="detail"
+                  label="voir/gerer filiale"
+                  color="success"
+                  size="sm"
+                  [routerLink]="['/entreprise', entrepriseId, 'filiale']">
+                </app-action-button>
+              </div>
+            </div>
+
+              <!-- Membres -->
+              <div class="col-md-12 mt-4">
+                <h5 class="mb-3"><i class="fas fa-sitemap"></i> Membres</h5>
+                <table class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>Nom</th>
+                      <th>Prenom</th>
+                      <th>Qualité</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let membre of membres">
+                      <td>{{membre.nom}}</td>
+                      <td>{{membre.prenom }}</td>
+                      <td>{{ membre.qualite }}</td>
+                    </tr>
+  
+                  </tbody>
+                </table>
+                <div class="text-center">
+                  <app-action-button
+                    type="detail"
+                    label="voir/gerer membre"
+                    color="success"
+                    size="sm"
+                    [routerLink]="['/entreprise', entrepriseId, 'membre_conseil']">
+                  </app-action-button>
+                </div>
+              </div>
+          </div>
+        </div>
+
+  
+        <!-- Pied de carte -->
+        <div class="card-footer text-center">
+          <a routerLink="/entreprise" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left"></i> Retour à la liste
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Template pour aucune donnée -->
+    <ng-template #noData>
+      <div class="alert alert-danger text-center">
+        <i class="fas fa-exclamation-triangle" ></i> Entreprise non trouvée.
+      </div>
+    </ng-template>
+  </div>
+  

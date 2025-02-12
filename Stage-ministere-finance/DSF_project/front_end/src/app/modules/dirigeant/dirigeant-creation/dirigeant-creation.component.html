@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card card-secondary shadow-lg" style="width: 40%; border-radius: 10px; max-height: 80%; overflow-y: auto;">
+      <!-- Card header stylée -->
+      <div class="card-header text-center" style="padding: 10px;">
+        <h2 class="card-title">Ajouter un dirigeant</h2>
+      </div>
+      <!-- /.card-header -->
+  
+      <!-- Form start -->
+      <form (ngSubmit)="onSubmit(dirigeantForm)" #dirigeantForm="ngForm">
+        <div class="card-body" style="padding: 15px;">
+          <!-- Ligne Nom et Prénom -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nom">Nom</label>
+                <input
+                  type="text"
+                  id="nom"
+                  name="nom"
+                  class="form-control"
+                  placeholder="Entrez le nom"
+                  required
+                  [(ngModel)]="dirigeant.nom"
+                  #nom="ngModel"
+                />
+                <div *ngIf="nom.invalid && nom.touched" class="text-danger">
+                  Le nom est requise.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="prenom">Prénom</label>
+                <input
+                  type="text"
+                  id="prenom"
+                  name="prenom"
+                  class="form-control"
+                  placeholder="Entrez le prénom"
+                  required
+                  [(ngModel)]="dirigeant.prenom"
+                  #prenom="ngModel"
+                />
+                <div *ngIf="prenom.invalid && prenom.touched" class="text-danger">
+                  Le prenom est requise.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Ligne Qualité et NIF -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="qualite">Qualité</label>
+                <input
+                  type="text"
+                  id="qualite"
+                  name="qualite"
+                  class="form-control"
+                  placeholder="Entrez la qualité"
+                  required
+                  [(ngModel)]="dirigeant.qualite"
+                  #qualite="ngModel"
+                />
+                <div *ngIf="qualite.invalid && qualite.touched" class="text-danger">
+                  La qualité est requise.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Ligne Adresse -->
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="adresse">Adresse</label>
+                <input
+                  type="text"
+                  id="adresse"
+                  name="adresse"
+                  class="form-control"
+                  placeholder="Entrez l'adresse"
+                  required
+                  [(ngModel)]="dirigeant.adresse"
+                  #adresse="ngModel"
+                />
+                <div *ngIf="adresse.invalid && adresse.touched" class="text-danger">
+                  L'adresse est requise.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.card-body -->
+  
+        <div class="card-footer text-center" style="padding: 10px;">
+          <app-action-button 
+            type="add" 
+            label="Ajouter" 
+            color="success" 
+            size="sm" 
+            >
+          </app-action-button> 
+          <app-action-button 
+            type="cancel" 
+            label="Annuler" 
+            color="danger" 
+            size="sm" 
+            (action)="onCancel()" 
+            >
+          </app-action-button>        
+        </div>
+      </form>
+    </div>
+    <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+      <p *ngFor="let msg of errorMsg">{{msg}}</p>
+    </div>
+  </div>

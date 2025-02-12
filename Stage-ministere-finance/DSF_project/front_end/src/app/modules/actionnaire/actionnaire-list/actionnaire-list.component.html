@@ -1,0 +1,106 @@
+<!-- Card contenant toute la section -->
+<div class="card shadow-sm">
+    <div class="card-header bg-light text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0 text-secondary">Liste des Actionnaires</h4>
+      <div class="col text-right">
+         <!-- Bouton Retour -->
+    <button class="btn btn-secondary btn-sm" [routerLink]="['/entreprise','detail', entrepriseID]">
+      <i class="fas fa-arrow-left"></i> Retour
+    </button>
+    <!-- Bouton Ajouter -->
+        <app-action-button class="ml-4"
+          type="add" 
+          label="Ajouter" 
+          color="success" 
+          size="sm" 
+          [routerLink]="['/entreprise', entrepriseID, 'actionnaire', 'ajout']">
+      </app-action-button>
+    </div>
+</div>
+    <div class="container mt-4">
+      <!-- Barre de recherche et sélection multiple -->
+      <div class="row mb-3 align-items-center">
+        <div class="col-md-6">
+            <input class="form-control" type="text" placeholder="Recherche..." [(ngModel)]="searchText">
+        </div>
+        <div class="col-md-6 text-end">
+          <app-multiple-selection 
+              [items]="actionnaires" 
+              [selectedItems]="selectedActionnaires" 
+              (selectionChange)="onSelectionChange($event)">
+          </app-multiple-selection>
+        </div>
+      </div>
+  
+      <!-- Tableau des actionnaires -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nom</th>
+              <th scope="col">Prénom</th>
+              <th scope="col">Nationalité</th>
+              <th scope="col">Capital Montant</th>
+              <th scope="col">Capital %</th>
+              <th scope="col" class="text-center">Actions</th>
+              <th scope="col" class="text-center">Sélection</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let actionnaire of actionnaires| search:searchText" [ngClass]="{'table-warning': isSelected(actionnaire)}">
+              <td >{{ actionnaire.id }}</td>
+              <td>{{ actionnaire.nom }}</td>
+              <td>{{ actionnaire.prenom }}</td>
+              <td>{{ actionnaire.nationalite }}</td>
+              <td>{{ actionnaire.capitalM }}</td>
+              <td>{{ actionnaire.capitalP }}</td>
+              <td class="text-center">
+                <app-action-button 
+                    type="edit" 
+                    label="Modifier" 
+                    color="primary" 
+                    size="sm" 
+                    [routerLink]="['/entreprise', entrepriseID, 'actionnaire', 'modification', actionnaire.id]">
+                </app-action-button>
+                <app-action-button 
+                    type="delete" 
+                    label="Supprimer" 
+                    color="danger" 
+                    size="sm" 
+                    (action)="onDelete(actionnaire.id!)">
+                </app-action-button>
+              </td>
+              <td class="text-center">
+                <input 
+                    type="checkbox" 
+                    [checked]="isSelected(actionnaire)"
+                    (change)="onItemSelect(actionnaire, $event)">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+      <!-- Résumé en bas -->
+      <div class="alert alert-info mt-3">
+        <strong>Montant Total :</strong> {{totalCapitalMontant}} <br>
+        <strong>Pourcentage Total :</strong> {{totalCapitalPourcentage}}
+      </div>
+  
+      <!-- Gestion des erreurs -->
+      <div *ngIf="errorMsg.length" class="alert alert-danger">
+        <p *ngFor="let msg of errorMsg">{{ msg }}</p>
+      </div>
+  
+      <!-- Bouton supprimer tous -->
+      <div class="text-end mt-3">
+        <app-delete-all-bouton 
+            [buttonText]="'Supprimer tous'" 
+            [iconClass]="'fas fa-trash-alt'" 
+            (deleteAllClicked)="onDeleteAll()">
+        </app-delete-all-bouton>
+      </div>
+    </div>
+  </div>
+  

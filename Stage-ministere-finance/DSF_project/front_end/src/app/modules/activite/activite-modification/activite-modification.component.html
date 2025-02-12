@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card card-secondary shadow-lg" style="width: 40%; border-radius: 10px; max-height: 80%; overflow-y: auto;">
+      <!-- Card header stylée -->
+      <div class="card-header text-center" style="padding: 10px;">
+        <h2 class="card-title">Modifier une activite</h2>
+      </div>
+      <!-- /.card-header -->
+  
+      <!-- Form start -->
+      <form (ngSubmit)="onUpdate(activiteForm)" #activiteForm="ngForm">
+        <div class="card-body" style="padding: 15px;">
+          <!-- Ligne designation-->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nom">Designation</label>
+                <input
+                  type="text"
+                  id="designation"
+                  name="designation"
+                  class="form-control"
+                  placeholder="Entrez la designation"
+                  required
+                  [(ngModel)]="activiteRequest.designation"
+                  #designation="ngModel"
+                />
+                <div *ngIf="designation.invalid && designation.touched" class="text-danger">
+                    La designation est requise.
+                  </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="codeNomenclature">Code Nomenclature</label>
+                <input
+                  type="text"
+                  id="codeNomenclature"
+                  name="codeNomenclature"
+                  class="form-control"
+                  placeholder="Entrez le code nomenclature"
+                  required
+                  [(ngModel)]="activiteRequest.codeNomenclature"
+                  #codeNomenclature="ngModel"
+                />
+                <div *ngIf="codeNomenclature.invalid && codeNomenclature.touched" class="text-danger">
+                    Le code nomenclature est requis.
+                  </div>
+              </div>
+            </div>
+          </div>
+         
+        
+        </div>
+        <!-- /.card-body -->
+  
+        <div class="card-footer text-center" style="padding: 10px;">
+          <app-action-button 
+            type="edit" 
+            label="Modifier" 
+            color="success" 
+            size="sm" 
+            >
+          </app-action-button> 
+          <app-action-button 
+            type="cancel" 
+            label="Annuler" 
+            color="danger" 
+            size="sm" 
+            (action)="onCancel()" 
+            >
+          </app-action-button>        
+        </div>
+      </form>
+    </div>
+    <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+      <p *ngFor="let msg of errorMsg">{{msg}}</p>
+    </div>
+  </div>

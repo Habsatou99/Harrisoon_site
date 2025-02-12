@@ -1,0 +1,43 @@
+/* Styles for sidebar and content layout */
+.wrapper {
+    display: flex;
+  }
+  
+  .main-sidebar {
+    width: 250px;
+    transition: all 0.3s;
+  }
+  
+  .content-wrapper {
+    flex: 1;
+    transition: margin-left 0.3s;
+  }
+  
+  .sidebar-open .main-sidebar {
+    margin-left: 0;
+  }
+  
+  .content-shift {
+    margin-left: 250px;
+  }
+  
+  /* For smaller screens */
+  @media (max-width: 768px) {
+    .main-sidebar {
+      width: 100%;
+      position: fixed;
+      z-index: 1050;
+      height: 100%;
+      overflow-y: auto;
+    }
+  
+    .sidebar-open .content-wrapper {
+      margin-left: 0;
+    }
+  }
+  
+  /* Responsive card adjustments */
+  .responsive-card {
+    width: 100%;
+    max-width: 500px;
+  }

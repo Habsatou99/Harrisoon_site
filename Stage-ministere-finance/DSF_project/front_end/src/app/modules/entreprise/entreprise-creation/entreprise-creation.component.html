@@ -1,0 +1,693 @@
+<div class="container mt-4">
+    <form [formGroup]="entrepriseForm" (ngSubmit)="onSubmit()">
+      <!-- Informations Générales -->
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title">Informations Générales</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Chiffre d'affaire<span class="text-danger">*</span></label>
+                <input 
+                type="number" 
+                class="form-control" 
+                formControlName="chiffreAffaire" 
+                placeholder="Chiffre d'affaire de l'entreprise" />
+                  <div *ngIf="entrepriseForm.get('chiffreAffaire')?.invalid && entrepriseForm.get('chiffreAffaire')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('chiffreAffaire')?.hasError('required')">
+                    Le chiffre d'affaire est obligatoire.
+                  </div>
+                  <div *ngIf="entrepriseForm.get('chiffreAffaire')?.hasError('min')">
+                    Le chiffre d'affaire doit être supérieur à 0.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>
+                  Dénomination Sociale 
+                  <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  formControlName="denominationSociale" 
+                  placeholder="Nom de l'entreprise" />
+                <div *ngIf="entrepriseForm.get('denominationSociale')?.invalid && entrepriseForm.get('denominationSociale')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('denominationSociale')?.hasError('required')">
+                    La dénomination sociale est obligatoire.
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Adresse</label>
+                <input type="text" class="form-control" formControlName="adresse" placeholder="Adresse" />
+                <div *ngIf="entrepriseForm.get('adresse')?.invalid && entrepriseForm.get('adresse')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('adresse')?.hasError('required')">
+                    L'adresse est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>NIF<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="nif" placeholder="Numéro d'Identification Fiscale" />
+                <div *ngIf="entrepriseForm.get('nif')?.invalid && entrepriseForm.get('nif')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('nif')?.hasError('required')">
+                    Le nif est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Téléphone</label>
+                <input type="text" class="form-control" formControlName="telephone" placeholder="Téléphone" />
+                <div *ngIf="entrepriseForm.get('telephone')?.invalid && entrepriseForm.get('telephone')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('telephone')?.hasError('required')">
+                    Le telephone est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Total chiffre d'affaire<span class="text-danger">*</span></label>
+                <input type="number" class="form-control" formControlName="totalCA" placeholder="Chiffre d'affaire" />
+                <div *ngIf="entrepriseForm.get('totalCA')?.invalid && entrepriseForm.get('totalCA')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('totalCA')?.hasError('required')">
+                    Le total chiffre d'affaire est obligatoire.
+                  </div>
+                  <div *ngIf="entrepriseForm.get('chiffreAffaire')?.hasError('min')">
+                    Le total chiffre d'affaire doit être supérieur à 0.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Total activite<span class="text-danger">*</span></label>
+                <input type="number" class="form-control" formControlName="totalActivite" placeholder="total activite" />
+                <div *ngIf="entrepriseForm.get('totalActivite')?.invalid && entrepriseForm.get('totalActivite')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('totalActivite')?.hasError('required')">
+                    Le total activite est obligatoire.
+                  </div>
+                  <div *ngIf="entrepriseForm.get('chiffreAffaire')?.hasError('min')">
+                    Le total activite doit être supérieur à 0.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Code postal</label>
+                <input type="text" class="form-control" formControlName="codePostal" placeholder="Code postal" />
+                <div *ngIf="entrepriseForm.get('codePostal')?.invalid && entrepriseForm.get('codePostal')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('codePostal')?.hasError('required')">
+                    Le code postal est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>ville<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="ville" placeholder="ville" />
+                <div *ngIf="entrepriseForm.get('ville')?.invalid && entrepriseForm.get('ville')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('ville')?.hasError('required')">
+                    La ville est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Exercice clos<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="exerciceClos" placeholder="Exercice clos" />
+                <div *ngIf="entrepriseForm.get('exerciceClos')?.invalid && entrepriseForm.get('exerciceClos')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('exerciceClos')?.hasError('required')">
+                    L'exercice clos est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Numero teledeclarant<span class="text-danger">*</span></label>
+                <input type="number" class="form-control" formControlName="numeroTeledeclarant" placeholder="Numero teledeclarant" />
+                <div *ngIf="entrepriseForm.get('numeroTeledeclarant')?.invalid && entrepriseForm.get('numeroTeledeclarant')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('numeroTeledeclarant')?.hasError('required')">
+                    Le numero teledeclarant est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Durée en mois<span class="text-danger">*</span></label>
+                <input type="number" class="form-control" formControlName="duree" placeholder="Durée en mois" />
+                <div *ngIf="entrepriseForm.get('duree')?.invalid && entrepriseForm.get('duree')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('duree')?.hasError('required')">
+                    La durée en mois est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Email<span class="text-danger">*</span></label>
+                <input type="email" class="form-control" formControlName="email" placeholder="Email" />
+                <div *ngIf="entrepriseForm.get('email')?.invalid && entrepriseForm.get('email')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('email')?.hasError('required')">
+                    L'email est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Sigle</label>
+                <input type="text" class="form-control" formControlName="sigle" placeholder="Sigle (optionnel)" />        
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Forme juridique<span class="text-danger">*</span></label>
+                <select class="form-control" formControlName="fJ" selected>
+                  <option value="SARL">SARL</option>
+                  <option value="SA">SA</option>
+                  <option value="Entreprise Individuelle">Entreprise Individuelle</option>
+                </select>
+                <div *ngIf="entrepriseForm.get('fJ')?.invalid && entrepriseForm.get('fJ')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('fJ')?.hasError('required')">
+                    La forme juridique est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Régime fiscal<span class="text-danger">*</span></label>
+                <select class="form-control" formControlName="rF">
+                  <option  value="reel simple">Réel simplifié</option>
+                  <option value="reel normal">Réel normal</option>
+                  <option value="administration puplique et representation diplomatique">Administration puplique et representation diplomatique</option>
+                  <option value="impot synthetique">Impot synthetique </option>
+                  <option value="titre civil">Titre civil</option>
+                  <option value=" autres">Autres</option>
+
+                </select>
+                <div *ngIf="entrepriseForm.get('rF')?.invalid && entrepriseForm.get('rF')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('rF')?.hasError('required')">
+                    Le régime fiscal est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Pays du siege social<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="pSS" placeholder="Pays du siege social" />
+                <div *ngIf="entrepriseForm.get('pSS')?.invalid && entrepriseForm.get('pSS')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('pSS')?.hasError('required')">
+                    Le pays du siege social est obligatoire.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Pays activite hors taxe<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="pactiviteHorstaxe" placeholder="Pays activite hors taxe" />
+                <div *ngIf="entrepriseForm.get('pactiviteHorstaxe')?.invalid && entrepriseForm.get('pactiviteHorstaxe')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('pactiviteHorstaxe')?.hasError('required')">
+                    Le pays activite hors taxe est obligatoire
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 ">
+              <div class="form-group">
+                <label>Nombre d'etablissement dans le pays<span class="text-danger">*</span></label>
+                <input type="number" class="form-control no-spin-button" formControlName="nEP"/>
+                <div *ngIf="entrepriseForm.get('nEP')?.invalid && entrepriseForm.get('nEP')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('nEP')?.hasError('required')">
+                    Le nombre d'etablissement est obligatoire
+                  </div>
+                  
+                  <div *ngIf="entrepriseForm.get('nEP')?.hasError('min')">
+                    Le nombre d'etablissement doit être supérieur à 0.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Nombre d'etablissement hors du pays pour lesquelles une comptabilite distincte est tenue<span class="text-danger">*</span></label>
+                <input type="number" class="form-control" formControlName="nEHP" min="0" />
+                <div *ngIf="entrepriseForm.get('nEHP')?.invalid && entrepriseForm.get('nEHP')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('nEP')?.hasError('required')">
+                    Le nombre d'etablissement est obligatoire
+                  </div>
+                  <div *ngIf="entrepriseForm.get('nEHP')?.hasError('min')">
+                    Le nombre d'etablissement ne doit pas etre négatif.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Première année d'exercice dans le pays<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="pAEP" placeholder="exemple 1999" />
+                <div *ngIf="entrepriseForm.get('pAEP')?.invalid && entrepriseForm.get('pAEP')?.touched" class="text-danger">
+                  <div *ngIf="entrepriseForm.get('pAEP')?.hasError('min')">
+                    La première année d'exercice dans le pays doit être supérieur ou egal à 1800.
+                  </div>
+                  <div *ngIf="entrepriseForm.get('pAEP')?.hasError('max')">
+                    La première année d'exercice dans le pays doit être inférieur ou egal à 2100.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Controle de l'entreprise (cocher la case)</label>
+                <div>
+                  <label class="col-md-4"><input type="checkbox" formControlName="eSCP" /> Entreprise sous controle public</label>
+                  <label class="col-md-4"><input type="checkbox" formControlName="eSCPN" /> Entreprise sous controle prive national</label>
+                  <label class="col-md-4"><input type="checkbox" formControlName="eSCPE" /> Entreprise sous controle prive etranger</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ <!-- Actionnaires -->
+ <form [formGroup]="entrepriseForm">
+    <div class="card mt-4 card-light">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Actionnaires<span class="text-danger">* au moins 1</span></h3>
+      </div>
+      <div class="card-body">
+        <!-- Formulaire pour ajouter un actionnaire -->
+        <div class="border rounded p-3 mb-3">
+          <h5 class="text-secondary">Nouveau Actionnaire</h5>
+          <div  formGroupName="actionnaire">
+            <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" class="form-control" formControlName="nom" placeholder="Nom" />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Prénom</label>
+                    <input type="text" class="form-control" formControlName="prenom" placeholder="Prénom" />
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="form-group">
+                    <label>Nationalité</label>
+                    <input type="text" class="form-control" formControlName="nationalite" placeholder="Nationalité" />
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="form-group">
+                    <label>Capital (Montant)</label>
+                    <input type="number" class="form-control" formControlName="capitalM" placeholder="Montant" />
+                    <div *ngIf="entrepriseForm.get('actionnaire.capitalM')?.invalid && entrepriseForm.get('actionnaire.capitalM')?.touched" class="text-danger">
+                      <div *ngIf="entrepriseForm.get('actionnaire.capitalM')?.hasError('min')">
+                        Le capital doit être supérieur 0.
+                      </div>
+                      <div *ngIf="entrepriseForm.get('actionnaire.capitalM')?.hasError('required')">
+                        Le capital est obligatoire.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>  
+          <div class="text-right">
+            <button type="button" class="btn btn-success btn-sm" (click)="addActionnaire()">
+              <i class="fa fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+  
+        <!-- Liste des actionnaires -->
+        <h5 class="mt-4">Liste des Actionnaires</h5>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Nationalité</th>
+              <th>Capital (Montant)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let actionnaire of actionnairesList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ actionnaire.nom }}</td>
+              <td>{{ actionnaire.prenom }}</td>
+              <td>{{ actionnaire.nationalite }}</td>
+              <td>{{ actionnaire.capitalM }}</td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeActionnaire(i)">
+                  <i class="fa fa-trash"></i> Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+  
+ <!-- Filiales -->
+<form [formGroup]="entrepriseForm">
+    <div class="card mt-4 card-secondary">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Filiales<span class="text-danger">* au moins 1</span></h3>
+      </div>
+      <div class="card-body">
+        <!-- Formulaire pour ajouter une filiale -->
+        <div class="border rounded p-3 mb-3">
+          <h5 class="text-secondary">Nouvelle Filiale</h5>
+          <div formGroupName="filiale">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Désignation</label>
+                  <input type="text" class="form-control" formControlName="designation" placeholder="Désignation" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Nationalité</label>
+                  <input type="text" class="form-control" formControlName="nationalite" placeholder="Nationalité" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>NIF</label>
+                  <input type="text" class="form-control" formControlName="nif" placeholder="NIF" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Capital (Montant)</label>
+                  <input type="number" class="form-control" formControlName="capitalM" placeholder="Montant" />
+                  <div *ngIf="entrepriseForm.get('filiale.capitalM')?.invalid && entrepriseForm.get('filiale.capitalM')?.touched" class="text-danger">
+                    <div *ngIf="entrepriseForm.get('filiale.capitalM')?.hasError('min')">
+                      Le capital doit être supérieur à 0.
+                    </div>
+                    <div *ngIf="entrepriseForm.get('filiale.capitalM')?.hasError('required')">
+                      Le capital est obligatoire.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button type="button" class="btn btn-success btn-sm" (click)="addFiliale()">
+              <i class="fa fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+  
+        <!-- Liste des filiales -->
+        <h5 class="mt-4">Liste des Filiales</h5>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Désignation</th>
+              <th>Nationalité</th>
+              <th>NIF</th>
+              <th>Capital (Montant)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let filiale of filialesList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ filiale.designation }}</td>
+              <td>{{ filiale.nationalite }}</td>
+              <td>{{ filiale.nif }}</td>
+              <td>{{ filiale.capitalM }}</td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeFiliale(i)">
+                  <i class="fa fa-trash"></i> Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+  <!-- Dirigeants -->
+<form [formGroup]="entrepriseForm">
+    <div class="card mt-4 card-warning">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Dirigeants</h3>
+      </div>
+      <div class="card-body">
+        <!-- Formulaire pour ajouter un dirigeant -->
+        <div class="border rounded p-3 mb-3">
+          <h5 class="text-secondary">Nouveau Dirigeant</h5>
+          <div formGroupName="dirigeant">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" class="form-control" formControlName="nom" placeholder="Nom" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Prénom</label>
+                  <input type="text" class="form-control" formControlName="prenom" placeholder="Prénom" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Qualité</label>
+                  <input type="text" class="form-control" formControlName="qualite" placeholder="Qualité" />
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Adresse</label>
+                  <input type="text" class="form-control" formControlName="adresse" placeholder="Adresse" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button type="button" class="btn btn-success btn-sm" (click)="addDirigeant()">
+              <i class="fa fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+  
+        <!-- Liste des dirigeants -->
+        <h5 class="mt-4">Liste des Dirigeants</h5>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Qualité</th>
+              <th>Adresse</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let dirigeant of dirigeantsList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ dirigeant.nom }}</td>
+              <td>{{ dirigeant.prenom }}</td>
+              <td>{{ dirigeant.qualite }}</td>
+              <td>{{ dirigeant.adresse }}</td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeDirigeant(i)">
+                  <i class="fa fa-trash"></i> Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+   <!-- Membres du conseil -->
+<form [formGroup]="entrepriseForm">
+    <div class="card mt-4 card-info">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Membre du conseil d'administration<span class="text-danger">* au moins 1</span></h3>
+      </div>
+      <div class="card-body">
+        <!-- Formulaire pour ajouter un membre -->
+        <div class="border rounded p-3 mb-3">
+          <h5 class="text-secondary">Nouveau membre</h5>
+          <div formGroupName="membreConseil">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" class="form-control" formControlName="nom" placeholder="Nom" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Prénom</label>
+                  <input type="text" class="form-control" formControlName="prenom" placeholder="Prénom" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Qualité</label>
+                  <input type="text" class="form-control" formControlName="qualite" placeholder="Qualité" />
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Adresse</label>
+                  <input type="text" class="form-control" formControlName="adresse" placeholder="Adresse" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button type="button" class="btn btn-success btn-sm" (click)="addMembreConseil()">
+              <i class="fa fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+  
+        <!-- Liste des membreConseils -->
+        <h5 class="mt-4">Liste des Membres du conseil d'administration</h5>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Qualité</th>
+              <th>Adresse</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let membreConseil of membreConseilsList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ membreConseil.nom }}</td>
+              <td>{{ membreConseil.prenom }}</td>
+              <td>{{ membreConseil.qualite }}</td>
+              <td>{{ membreConseil.adresse }}</td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeMembreConseil(i)">
+                  <i class="fa fa-trash"></i> Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+   <!-- Activite -->
+   <form [formGroup]="entrepriseForm">
+    <div class="card mt-4 card-danger">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Domaine d'activite<span class="text-danger">* au moins 1</span></h3>
+      </div>
+      <div class="card-body">
+        <!-- Formulaire pour ajouter un activite -->
+        <div class="border rounded p-3 mb-3">
+          <h5 class="text-secondary">Nouvelle activite</h5>
+          <div formGroupName="activite">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Designation</label>
+                  <input type="text" class="form-control" formControlName="designation" placeholder="designation" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="form-group">
+                  <label>Nomenclature</label>
+                  <input type="text" class="form-control" formControlName="codeNomenclature" placeholder="nommenclature" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button type="button" class="btn btn-success btn-sm" (click)="addActivite()">
+              <i class="fa fa-plus"></i> Ajouter
+            </button>
+          </div>
+        </div>
+  
+        <!-- Liste des membreConseils -->
+        <h5 class="mt-4">Liste des domaines d'activité</h5>
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Designation</th>
+              <th>Code nommenclature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activite of activiteList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ activite.designation }}</td>
+              <td>{{ activite.codeNomenclature}}</td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeActivite(i)">
+                  <i class="fa fa-trash"></i> Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+    
+      <!-- Soumettre -->
+      <div class="text-center mt-4">
+        <app-action-button 
+          type="cancel" 
+          label="Annuler" 
+          color="danger" 
+          size="sm" 
+          (action)="onCancel()"
+          />
+
+          <app-action-button 
+          type="add" 
+          label="Soumettre" 
+          color="primary" 
+          size="sm" 
+          (action)="onSubmit()"
+          />
+      </div>
+    </form>
+  </div>
+  

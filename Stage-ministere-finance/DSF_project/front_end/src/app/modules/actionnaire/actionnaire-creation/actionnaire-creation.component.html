@@ -1,0 +1,119 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card card-secondary shadow-lg" style="width: 40%; border-radius: 10px; max-height: 80%; overflow-y: auto;">
+    <!-- Card header -->
+    <div class="card-header text-center" style="padding: 10px;">
+      <h2 class="card-title">Ajouter un actionnaire</h2>
+    </div>
+    
+    <!-- Form start -->
+    <form (ngSubmit)="onSubmit(actionnaireForm)" #actionnaireForm="ngForm">
+      <div class="card-body" style="padding: 15px;">
+        <!-- Ligne Nom et Prénom -->
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="nom">Nom</label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                class="form-control"
+                placeholder="Entrez le nom"
+                required
+                [(ngModel)]="actionnaireRequest.nom"
+                #nom="ngModel"
+              />
+              <div *ngIf="nom.invalid && nom.touched" class="text-danger">
+                Le nom est requis.
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input
+                type="text"
+                id="prenom"
+                name="prenom"
+                class="form-control"
+                placeholder="Entrez le prénom"
+                required
+                [(ngModel)]="actionnaireRequest.prenom"
+                #prenom="ngModel"
+              />
+              <div *ngIf="prenom.invalid && prenom.touched" class="text-danger">
+                Le prénom est requis.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ligne NIF et Nationalité -->
+        <div class="row">
+          
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="nationalite">Nationalité</label>
+              <select
+                id="nationalite"
+                name="nationalite"
+                class="form-control"
+                required
+                [(ngModel)]="actionnaireRequest.nationalite"
+                #nationalite="ngModel"
+              >
+                <option value="">Sélectionnez une nationalité</option>
+                <option value="Française">Française</option>
+                <option value="Nigérienne">Nigérienne</option>
+                <option value="Marocaine">Marocaine</option>
+              </select>
+              <div *ngIf="nationalite.invalid && nationalite.touched" class="text-danger">
+                La nationalité est requise.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champ Capital Montant -->
+        <div class="form-group">
+          <label for="capitalMontant">Capital Montant</label>
+          <input
+            type="number"
+            id="capitalMontant"
+            name="capitalMontant"
+            class="form-control"
+            placeholder="Entrez le capital montant"
+            required
+            [(ngModel)]="actionnaireRequest.capitalM"
+            #capitalM="ngModel"
+          />
+          <div *ngIf="capitalM.invalid && capitalM.touched" class="text-danger">
+            Le montant du capital est requis.
+          </div>
+        </div>
+      </div>
+      <!-- /.card-body -->
+
+      <div class="card-footer text-center" style="padding: 10px;">
+        <app-action-button 
+          type="add" 
+          label="Ajouter" 
+          color="success" 
+          size="sm" 
+          (action)="onSubmit(actionnaireForm)">
+        </app-action-button> 
+        <app-action-button 
+          type="cancel" 
+          label="Annuler" 
+          color="danger" 
+          size="sm" 
+          (action)="onCancel()"
+          >
+        </app-action-button>        
+      </div>
+    </form>
+    <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+      <p *ngFor="let msg of errorMsg">{{msg}}</p>
+    </div>
+  </div>
+</div>

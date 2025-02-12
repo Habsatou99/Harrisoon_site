@@ -1,0 +1,16 @@
+.multiple-selection {
+    .selection-controls {
+      margin-bottom: 10px;
+    }
+  
+    .item {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+  
+      input[type="checkbox"] {
+        margin-right: 10px;
+      }
+    }
+  }
+  

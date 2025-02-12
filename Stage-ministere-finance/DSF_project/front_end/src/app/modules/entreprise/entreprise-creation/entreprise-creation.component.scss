@@ -1,0 +1,8 @@
+/* Classe pour masquer les flèches d'un input type="number" */
+.no-spin-button {
+    -webkit-appearance: none; /* Pour Chrome, Safari et Edge */
+    -moz-appearance: textfield; /* Pour Firefox */
+    appearance: none; /* Général pour d'autres navigateurs */
+    margin: 0;
+  }
+  
